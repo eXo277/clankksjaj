@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hartă Vânzători România</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08);
+  --color-bg-2: rgba(245, 158, 11, 0.08);
+  --color-bg-3: rgba(34, 197, 94, 0.08);
+  --color-bg-4: rgba(239, 68, 68, 0.08);
+  --color-bg-5: rgba(147, 51, 234, 0.08);
+  --color-bg-6: rgba(249, 115, 22, 0.08);
+  --color-bg-7: rgba(236, 72, 153, 0.08);
+  --color-bg-8: rgba(6, 182, 212, 0.08);
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    --color-bg-1: rgba(29, 78, 216, 0.15);
+    --color-bg-2: rgba(180, 83, 9, 0.15);
+    --color-bg-3: rgba(21, 128, 61, 0.15);
+    --color-bg-4: rgba(185, 28, 28, 0.15);
+    --color-bg-5: rgba(107, 33, 168, 0.15);
+    --color-bg-6: rgba(194, 65, 12, 0.15);
+    --color-bg-7: rgba(190, 24, 93, 0.15);
+    --color-bg-8: rgba(8, 145, 178, 0.15);
+
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+  }
+}
+
+[data-color-scheme="dark"] {
+  --color-gray-400-rgb: 119, 124, 124;
+  --color-teal-300-rgb: 50, 184, 198;
+  --color-gray-300-rgb: 167, 169, 169;
+  --color-gray-200-rgb: 245, 245, 245;
+
+  --color-bg-1: rgba(29, 78, 216, 0.15);
+  --color-bg-2: rgba(180, 83, 9, 0.15);
+  --color-bg-3: rgba(21, 128, 61, 0.15);
+  --color-bg-4: rgba(185, 28, 28, 0.15);
+  --color-bg-5: rgba(107, 33, 168, 0.15);
+  --color-bg-6: rgba(194, 65, 12, 0.15);
+  --color-bg-7: rgba(190, 24, 93, 0.15);
+  --color-bg-8: rgba(8, 145, 178, 0.15);
+
+  --color-background: var(--color-charcoal-700);
+  --color-surface: var(--color-charcoal-800);
+  --color-text: var(--color-gray-200);
+  --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+  --color-primary: var(--color-teal-300);
+  --color-primary-hover: var(--color-teal-400);
+  --color-primary-active: var(--color-teal-800);
+  --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+  --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-error: var(--color-red-400);
+  --color-success: var(--color-teal-300);
+  --color-warning: var(--color-orange-400);
+  --color-info: var(--color-gray-300);
+  --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+  --color-btn-primary-text: var(--color-slate-900);
+  --color-card-border: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    overflow: hidden;
+}
+
+#map {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-12) var(--space-16);
+    z-index: 1000;
+    box-shadow: var(--shadow-md);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+}
+
+.header h1 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+}
+
+.seller-count {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    background: var(--color-secondary);
+    padding: var(--space-4) var(--space-12);
+    border-radius: var(--radius-full);
+}
+
+/* Leaflet Dark Theme Customization */
+.leaflet-container {
+    background: #1a1d23;
+    font-family: var(--font-family-base);
+}
+
+.leaflet-tile {
+    filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7);
+}
+
+.leaflet-popup-content-wrapper {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-border);
+    padding: 0;
+}
+
+.leaflet-popup-content {
+    margin: 0;
+    min-width: 280px;
+}
+
+.leaflet-popup-tip {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.leaflet-popup-close-button {
+    color: var(--color-text) !important;
+    font-size: 24px !important;
+    padding: var(--space-8) !important;
+    width: 32px !important;
+    height: 32px !important;
+}
+
+.leaflet-popup-close-button:hover {
+    color: var(--color-primary) !important;
+}
+
+/* Custom Popup Styles */
+.popup-header {
+    background: var(--color-bg-1);
+    padding: var(--space-16);
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.popup-city {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    margin-bottom: var(--space-4);
+}
+
+.popup-city-emoji {
+    font-size: 28px;
+}
+
+.popup-city-name {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+}
+
+.popup-sellers-count {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-left: 36px;
+}
+
+.popup-sellers-list {
+    padding: var(--space-16);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.seller-item {
+    padding: var(--space-12);
+    margin-bottom: var(--space-8);
+    background: var(--color-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.seller-item:hover {
+    background: var(--color-secondary-hover);
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+.seller-item:active {
+    transform: translateY(0);
+}
+
+.seller-name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--space-8);
+    color: var(--color-text);
+}
+
+.seller-emoji {
+    font-size: 18px;
+}
+
+.seller-contact {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    display: none;
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    line-height: 1.6;
+}
+
+.seller-item.active .seller-contact {
+    display: block;
+}
+
+/* Custom Marker Styles */
+.custom-marker {
+    background: var(--color-primary);
+    border: 3px solid var(--color-surface);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-standard);
+}
+
+.custom-marker:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 15px rgba(var(--color-teal-300-rgb), 0.5);
+}
+
+/* Loading Indicator */
+.loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--color-surface);
+    padding: var(--space-24);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    z-index: 2000;
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--color-secondary);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--space-12);
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .header h1 {
+        font-size: var(--font-size-base);
+    }
+    
+    .popup-content {
+        min-width: 260px;
+    }
+    
+    .seller-contact {
+        font-size: var(--font-size-xs);
+    }
+}
+
+/* Scrollbar Styling */
+.popup-sellers-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.popup-sellers-list::-webkit-scrollbar-track {
+    background: var(--color-secondary);
+    border-radius: var(--radius-sm);
+}
+
+.popup-sellers-list::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: var(--radius-sm);
+}
+
+.popup-sellers-list::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary-hover);
+}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>🗺️ Harta Vânzători România</h1>
+            <div class="seller-count" id="totalSellers">Loading...</div>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Se încarcă harta...</div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Cities data
+        const citiesData = [
+            {
+                id: 1,
+                name: "București",
+                emoji: "🏛️",
+                coords: [44.4268, 26.1025],
+                sellers: [
+                    { name: "Vânzător A", emoji: "👤", contact: "📞 +40 723 111 111 | ✉️ vanzA@email.com" },
+                    { name: "Vânzător B", emoji: "👤", contact: "📞 +40 723 222 222 | ✉️ vanzB@email.com" },
+                    { name: "Vânzător C", emoji: "👤", contact: "📞 +40 723 333 333 | ✉️ vanzC@email.com" },
+                    { name: "Vânzător D", emoji: "👤", contact: "📞 +40 723 444 444 | ✉️ vanzD@email.com" },
+                    { name: "Vânzător E", emoji: "👤", contact: "📞 +40 723 555 555 | ✉️ vanzE@email.com" },
+                    { name: "Vânzător F", emoji: "👤", contact: "📞 +40 723 666 666 | ✉️ vanzF@email.com" },
+                    { name: "Vânzător G", emoji: "👤", contact: "📞 +40 723 777 777 | ✉️ vanzG@email.com" },
+                    { name: "Vânzător H", emoji: "👤", contact: "📞 +40 723 888 888 | ✉️ vanzH@email.com" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Cluj-Napoca",
+                emoji: "🏔️",
+                coords: [46.7712, 23.6236],
+                sellers: [
+                    { name: "Vânzător X", emoji: "👤", contact: "📞 +40 724 111 111 | ✉️ vanzX@email.com" },
+                    { name: "Vânzător Y", emoji: "👤", contact: "📞 +40 724 222 222 | ✉️ vanzY@email.com" },
+                    { name: "Vânzător Z", emoji: "👤", contact: "📞 +40 724 333 333 | ✉️ vanzZ@email.com" }
+                ]
+            },
+            {
+                id: 3,
+                name: "Timișoara",
+                emoji: "🌆",
+                coords: [45.7489, 21.2087],
+                sellers: [
+                    { name: "Vânzător T1", emoji: "👤", contact: "📞 +40 725 111 111 | ✉️ vanzT1@email.com" },
+                    { name: "Vânzător T2", emoji: "👤", contact: "📞 +40 725 222 222 | ✉️ vanzT2@email.com" },
+                    { name: "Vânzător T3", emoji: "👤", contact: "📞 +40 725 333 333 | ✉️ vanzT3@email.com" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Iași",
+                emoji: "🏰",
+                coords: [47.1585, 27.5898],
+                sellers: [
+                    { name: "Vânzător I1", emoji: "👤", contact: "📞 +40 726 111 111 | ✉️ vanzI1@email.com" },
+                    { name: "Vânzător I2", emoji: "👤", contact: "📞 +40 726 222 222 | ✉️ vanzI2@email.com" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Constanța",
+                emoji: "🌊",
+                coords: [44.1598, 28.6548],
+                sellers: [
+                    { name: "Vânzător Co1", emoji: "👤", contact: "📞 +40 727 111 111 | ✉️ vanzCo1@email.com" },
+                    { name: "Vânzător Co2", emoji: "👤", contact: "📞 +40 727 222 222 | ✉️ vanzCo2@email.com" }
+                ]
+            },
+            {
+                id: 6,
+                name: "Brașov",
+                emoji: "⛰️",
+                coords: [45.6427, 24.5694],
+                sellers: [
+                    { name: "Vânzător Br1", emoji: "👤", contact: "📞 +40 728 111 111 | ✉️ vanzBr1@email.com" },
+                    { name: "Vânzător Br2", emoji: "👤", contact: "📞 +40 728 222 222 | ✉️ vanzBr2@email.com" }
+                ]
+            },
+            {
+                id: 7,
+                name: "Galați",
+                emoji: "⚓",
+                coords: [45.4355, 28.0647],
+                sellers: [
+                    { name: "Vânzător Ga1", emoji: "👤", contact: "📞 +40 729 111 111 | ✉️ vanzGa1@email.com" }
+                ]
+            },
+            {
+                id: 8,
+                name: "Ploiești",
+                emoji: "⚡",
+                coords: [44.9479, 25.5859],
+                sellers: [
+                    { name: "Vânzător Pl1", emoji: "👤", contact: "📞 +40 730 111 111 | ✉️ vanzPl1@email.com" },
+                    { name: "Vânzător Pl2", emoji: "👤", contact: "📞 +40 730 222 222 | ✉️ vanzPl2@email.com" }
+                ]
+            },
+            {
+                id: 9,
+                name: "Oradea",
+                emoji: "🌲",
+                coords: [47.0397, 21.9226],
+                sellers: [
+                    { name: "Vânzător Or1", emoji: "👤", contact: "📞 +40 731 111 111 | ✉️ vanzOr1@email.com" }
+                ]
+            },
+            {
+                id: 10,
+                name: "Sibiu",
+                emoji: "🎭",
+                coords: [45.7984, 24.1583],
+                sellers: [
+                    { name: "Vânzător Si1", emoji: "👤", contact: "📞 +40 732 111 111 | ✉️ vanzSi1@email.com" }
+                ]
+            },
+            {
+                id: 11,
+                name: "Bacău",
+                emoji: "🌾",
+                coords: [46.5681, 26.9131],
+                sellers: [
+                    { name: "Vânzător Ba1", emoji: "👤", contact: "📞 +40 733 111 111 | ✉️ vanzBa1@email.com" }
+                ]
+            },
+            {
+                id: 12,
+                name: "Pitești",
+                emoji: "🌸",
+                coords: [44.8488, 24.8692],
+                sellers: [
+                    { name: "Vânzător Pi1", emoji: "👤", contact: "📞 +40 734 111 111 | ✉️ vanzPi1@email.com" }
+                ]
+            },
+            {
+                id: 13,
+                name: "Brăila",
+                emoji: "🏰",
+                coords: [45.2701, 27.9611],
+                sellers: [
+                    { name: "Vânzător Bra1", emoji: "👤", contact: "📞 +40 735 111 111 | ✉️ vanzBra1@email.com" }
+                ]
+            },
+            {
+                id: 14,
+                name: "Buzău",
+                emoji: "🍃",
+                coords: [45.1502, 26.8237],
+                sellers: [
+                    { name: "Vânzător Bu1", emoji: "👤", contact: "📞 +40 736 111 111 | ✉️ vanzBu1@email.com" }
+                ]
+            },
+            {
+                id: 15,
+                name: "Craiova",
+                emoji: "⚡",
+                coords: [44.3302, 24.3671],
+                sellers: [
+                    { name: "Vânzător Cr1", emoji: "👤", contact: "📞 +40 737 111 111 | ✉️ vanzCr1@email.com" },
+                    { name: "Vânzător Cr2", emoji: "👤", contact: "📞 +40 737 222 222 | ✉️ vanzCr2@email.com" }
+                ]
+            }
+        ];
+
+        // Initialize map
+        const map = L.map('map', {
+            center: [46.0, 25.0],
+            zoom: 7,
+            zoomControl: true,
+            attributionControl: false
+        });
+
+        // Add dark tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            minZoom: 6
+        }).addTo(map);
+
+        // Calculate total sellers
+        const totalSellers = citiesData.reduce((sum, city) => sum + city.sellers.length, 0);
+        document.getElementById('totalSellers').textContent = `${totalSellers} vânzători în ${citiesData.length} orașe`;
+
+        // Create custom icon function
+        function createCustomIcon(emoji) {
+            return L.divIcon({
+                className: 'custom-marker',
+                html: emoji,
+                iconSize: [40, 40],
+                iconAnchor: [20, 20],
+                popupAnchor: [0, -20]
+            });
+        }
+
+        // Create popup content
+        function createPopupContent(city) {
+            const sellersHTML = city.sellers.map((seller, index) => `
+                <div class="seller-item" onclick="toggleSellerContact(${city.id}, ${index})" id="seller-${city.id}-${index}">
+                    <div class="seller-name">
+                        <span class="seller-emoji">${seller.emoji}</span>
+                        <span>${seller.name}</span>
+                    </div>
+                    <div class="seller-contact">${seller.contact}</div>
+                </div>
+            `).join('');
+
+            return `
+                <div class="popup-header">
+                    <div class="popup-city">
+                        <span class="popup-city-emoji">${city.emoji}</span>
+                        <span class="popup-city-name">${city.name}</span>
+                    </div>
+                    <div class="popup-sellers-count">${city.sellers.length} vânzător${city.sellers.length !== 1 ? 'i' : ''}</div>
+                </div>
+                <div class="popup-sellers-list">
+                    ${sellersHTML}
+                </div>
+            `;
+        }
+
+        // Add markers for each city
+        citiesData.forEach(city => {
+            const marker = L.marker(city.coords, {
+                icon: createCustomIcon(city.emoji),
+                title: city.name
+            }).addTo(map);
+
+            const popup = L.popup({
+                maxWidth: 320,
+                className: 'custom-popup'
+            }).setContent(createPopupContent(city));
+
+            marker.bindPopup(popup);
+
+            // Add tooltip on hover
+            marker.bindTooltip(`${city.emoji} ${city.name}`, {
+                direction: 'top',
+                offset: [0, -20]
+            });
+        });
+
+        // Toggle seller contact info
+        window.toggleSellerContact = function(cityId, sellerIndex) {
+            const element = document.getElementById(`seller-${cityId}-${sellerIndex}`);
+            if (element) {
+                element.classList.toggle('active');
+            }
+        };
+
+        // Hide loading screen
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+        }, 500);
+
+        // Adjust map on window resize
+        window.addEventListener('resize', () => {
+            map.invalidateSize();
+        });
+    </script>
+</body>
+</html>
